@@ -1,0 +1,31 @@
+{
+  "name": "vexora-boost",
+  "version": "0.1.0",
+  "description": "Cross-platform VEXORA system monitor and safe optimization companion",
+  "main": "main.cjs",
+  "private": true,
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder",
+    "dist:win": "electron-builder --win nsis portable",
+    "dist:mac": "electron-builder --mac dmg",
+    "dist:linux": "electron-builder --linux AppImage deb"
+  },
+  "devDependencies": {
+    "electron": "^39.2.0",
+    "electron-builder": "^26.0.12"
+  },
+  "dependencies": {
+    "systeminformation": "^5.27.11"
+  },
+  "build": {
+    "appId": "de.vexora.boost",
+    "productName": "VEXORA BOOST",
+    "directories": { "output": "dist" },
+    "files": ["main.cjs", "preload.cjs", "renderer/**/*", "package.json"],
+    "asar": true,
+    "win": { "target": ["nsis", "portable"] },
+    "mac": { "target": ["dmg"] },
+    "linux": { "target": ["AppImage", "deb"], "category": "System;Monitor;" }
+  }
+}
