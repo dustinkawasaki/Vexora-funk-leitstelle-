@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self'; script-src 'self';">
+  <title>VEXORA BOOST</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <aside class="sidebar">
+    <div class="brand"><span class="brand-mark">V</span><div>VEXORA<small>BOOST</small></div></div>
+    <div class="nav-label">SYSTEM</div>
+    <div class="nav active">◈ Übersicht</div>
+    <div class="nav">▣ Leistung</div>
+    <div class="nav">⚙ Optimierung</div>
+    <div class="nav">ⓘ Über VEXORA</div>
+    <div class="sidebar-foot">SAFE SYSTEM TOOLS<br><span>Version 0.1.0 · Preview</span></div>
+  </aside>
+  <main>
+    <header><div><div class="eyebrow">CROSS-PLATFORM SYSTEM COMPANION</div><h1>Dein System. Im Blick.</h1><p>Leistungsdaten live überwachen und sichere Verbesserungen finden.</p></div><div class="status"><i></i> SYSTEM MONITOR AKTIV</div></header>
+    <section class="device panel">
+      <div><div class="eyebrow">GERÄT</div><h2 id="os">System wird erkannt …</h2><p id="host">Verbinde Systemdaten</p></div>
+      <div class="device-chip">VEXORA<br><b>BOOST</b></div>
+    </section>
+    <section class="metrics">
+      <article class="metric panel"><div class="metric-top">PROZESSOR <span>CPU</span></div><strong id="cpu-load">--%</strong><div class="meter"><i id="cpu-bar"></i></div><small id="cpu-name">Lade Prozessor …</small></article>
+      <article class="metric panel"><div class="metric-top">ARBEITSSPEICHER <span>RAM</span></div><strong id="ram-load">--%</strong><div class="meter"><i id="ram-bar"></i></div><small id="ram-detail">Lade Speicher …</small></article>
+      <article class="metric panel"><div class="metric-top">SYSTEMLAUFZEIT <span>UPTIME</span></div><strong id="uptime">--</strong><div class="subline">Seit dem letzten Start</div><small id="core-detail">Kerne: --</small></article>
+    </section>
+    <section class="grid">
+      <article class="panel">
+        <div class="section-head"><div><div class="eyebrow">LIVE STATUS</div><h3>Hardware</h3></div><span class="live">● LIVE</span></div>
+        <div class="info-row"><span>Grafik</span><b id="gpu-name">Wird erkannt …</b></div>
+        <div class="info-row"><span>Akku</span><b id="battery">Keine Daten</b></div>
+        <div class="info-row"><span>Plattform</span><b id="platform">--</b></div>
+      </article>
+      <article class="panel">
+        <div class="eyebrow">SICHERE OPTIMIERUNG</div><h3>Mehr aus deinem Laptop holen</h3>
+        <p class="muted">VEXORA beendet keine Systemprozesse und ändert keine versteckten Einstellungen. Du entscheidest selbst.</p>
+        <button id="power-settings">Energieeinstellungen öffnen ↗</button>
+        <div class="tip">Tipp: Beim Spielen das Netzteil anschließen und den vom Gerätehersteller vorgesehenen Leistungsmodus verwenden.</div>
+      </article>
+    </section>
+    <footer>VEXORA BOOST · Frühe Vorschau · FPS-Messung und automatische Optimierung sind noch nicht enthalten.</footer>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
