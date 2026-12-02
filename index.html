@@ -3,464 +3,108 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#0b1424">
-<title>VEXORA | Leitstelle</title>
+<meta name="theme-color" content="#090d18">
+<meta name="description" content="VEXORA HUB – Community für Gaming und Zweiradfahrer.">
+<title>VEXORA HUB – Deine Community</title>
 <style>
-:root{color-scheme:dark;--bg:#0b1424;--panel:#121f33;--panel2:#172840;--line:#263a55;--text:#edf4ff;--muted:#91a5bf;--blue:#3b82f6;--green:#22c55e;--amber:#f59e0b;--red:#ef4444}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 80% 0,#172b48 0,transparent 35%),var(--bg);color:var(--text);font:15px system-ui,Segoe UI,sans-serif}
-header{height:70px;display:flex;align-items:center;justify-content:space-between;padding:0 24px;border-bottom:1px solid var(--line);background:#0b1424eF;position:sticky;top:0;z-index:5}
-.brand{font-weight:800;letter-spacing:1.5px}.brand span{color:#60a5fa}.sub{color:var(--muted);font-size:12px}
-.layout{display:grid;grid-template-columns:220px 1fr;min-height:calc(100vh - 70px)}aside{padding:22px 14px;border-right:1px solid var(--line)}nav button{display:block;width:100%;text-align:left;background:transparent;border:0;color:var(--muted);padding:12px;border-radius:9px;margin:4px 0;font:inherit;cursor:pointer}nav button.active,nav button:hover{background:var(--panel2);color:white}
-main{padding:26px;max-width:1500px;width:100%;margin:auto}.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}h1{margin:0 0 5px;font-size:26px}.muted{color:var(--muted)}.notice{margin:18px 0;padding:11px 14px;border:1px solid #785b22;background:#3a2b123d;border-radius:10px;color:#f8d68c;font-size:13px}
-.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:18px 0}.card{background:linear-gradient(145deg,var(--panel),#101b2d);border:1px solid var(--line);border-radius:14px;padding:17px}.stat{font-size:28px;font-weight:750;margin-top:7px}.section{margin-top:22px}.sectionhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;gap:10px}h2{font-size:17px;margin:0}
-button.primary{background:var(--blue);border:0;color:white;border-radius:9px;padding:10px 14px;font-weight:650;cursor:pointer}button.secondary{background:#1a2b43;border:1px solid var(--line);color:var(--text);border-radius:9px;padding:9px 12px;cursor:pointer}
-table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:12px 10px;border-bottom:1px solid var(--line);font-size:13px}th{color:var(--muted);font-weight:600}.pill{display:inline-block;padding:4px 8px;border-radius:20px;background:#233650;color:#cfe1fa;font-size:11px}.empty{padding:25px;text-align:center;color:var(--muted)}
-input,select{width:100%;background:#0b1729;border:1px solid var(--line);border-radius:8px;padding:10px;color:var(--text);font:inherit}label{display:block;color:var(--muted);font-size:12px;margin:12px 0 6px}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.modal{position:fixed;inset:0;background:#0009;display:none;align-items:center;justify-content:center;padding:16px;z-index:10}.modal.open{display:flex}.dialog{width:min(520px,100%);background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:22px}.dialogfoot{display:flex;justify-content:flex-end;gap:8px;margin-top:18px}
-.page{display:none}.page.active{display:block}.unitlist{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}.unit{background:var(--panel);border:1px solid var(--line);padding:14px;border-radius:12px}.unit strong{display:block;margin-bottom:5px}.radio{background:#081321;border:1px solid var(--line);border-radius:12px;padding:16px;min-height:190px}.radiofeed{font-family:ui-monospace,monospace;color:#a9c8ee;font-size:13px;line-height:1.8}
-@media(max-width:800px){.layout{grid-template-columns:1fr}aside{border-right:0;border-bottom:1px solid var(--line);padding:8px}nav{display:flex;overflow:auto}nav button{white-space:nowrap;width:auto}.grid{grid-template-columns:repeat(2,1fr)}main{padding:18px 13px}header{padding:0 15px}}
-@media(max-width:450px){.grid{grid-template-columns:1fr 1fr}.formgrid{grid-template-columns:1fr}th,td{padding:9px 5px;font-size:12px}}
-
-/* App-Ansicht und Funkgerät */
-@media(max-width:600px){
- body{background:#08111f;padding-bottom:74px}
- header{height:62px;padding:0 15px}
- header .brand{font-size:14px}
- .layout{display:block;min-height:calc(100vh - 62px)}
- aside{position:fixed;z-index:20;bottom:0;left:0;right:0;height:66px;padding:5px 8px calc(5px + env(safe-area-inset-bottom));background:#0b1424;border-top:1px solid var(--line);border-bottom:0}
- nav{display:grid;grid-template-columns:repeat(4,1fr);gap:3px;height:100%;overflow:visible}
- nav button{font-size:10px;text-align:center;padding:7px 2px;margin:0;white-space:normal;line-height:1.25;border-radius:9px}
- main{padding:17px 12px}
- h1{font-size:22px}
- .grid{gap:8px;margin:14px 0}
- .card{padding:13px;border-radius:13px}
- .stat{font-size:24px}
- .top{align-items:flex-start}
- .top>.primary{padding:10px;font-size:12px}
- .section{margin-top:17px}
- .unitlist{grid-template-columns:1fr}
- .unit{padding:15px}
- .unit select{min-height:46px;font-size:14px}
- .radio{padding:12px}
- table{min-width:620px}
- #incidentTable,#recentIncidents{overflow-x:auto}
- .dialog{padding:17px;max-height:90vh;overflow:auto}
-}
-.radio-device{max-width:390px;margin:18px auto;background:linear-gradient(145deg,#273449,#111c2c 55%,#080f19);border:2px solid #526174;border-radius:26px;padding:18px;box-shadow:0 18px 35px #0008,inset 0 1px #ffffff30}
-.radio-top{display:flex;justify-content:space-between;align-items:center;color:#b9c9dc;font-size:11px;letter-spacing:2px;font-weight:800}
-.radio-screen{margin:16px 0;background:#9fb89b;color:#17251c;border:5px solid #080e16;border-radius:9px;padding:13px;font-family:ui-monospace,monospace;box-shadow:inset 0 0 14px #263c2b}
-.radio-screen .channel{font-size:12px;font-weight:bold;letter-spacing:1px}
-.radio-screen .frequency{font-size:25px;font-weight:900;margin:7px 0}
-.radio-screen .ready{font-size:11px}
-.radio-controls{display:flex;justify-content:space-between;align-items:center;gap:12px}
-.radio-knob{width:44px;height:44px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#77869a,#1a2636 65%);border:3px solid #080f18;box-shadow:0 3px 5px #0009}
-.ptt{background:#b52e32;border:2px solid #e46c70;color:white;border-radius:9px;padding:12px 17px;font-weight:800;letter-spacing:1px;box-shadow:0 4px #641b20;cursor:pointer}
-.ptt:active{transform:translateY(2px);box-shadow:0 2px #641b20}
-.radio-speaker{height:36px;flex:1;border-radius:5px;background:repeating-linear-gradient(0deg,#111a27 0 2px,#435166 2px 3px);opacity:.8}
-.radio-hint{text-align:center;color:var(--muted);font-size:11px;margin-top:14px}
-.status-toast{color:#a7f3d0;font-size:12px;margin-top:8px}
-
-/* Funk-App-Oberfläche nach der Referenz */
-.radio-app{margin:-26px;min-height:calc(100vh - 70px);background:radial-gradient(ellipse at 15% 10%,#31151555,transparent 42%),#0c0c0f}
-.radio-appbar{height:78px;display:flex;align-items:center;justify-content:space-between;padding:0 18px;border-bottom:1px solid #292326;background:#100c0d}
-.radio-menu,.bell{width:54px;height:54px;border:1px solid #403538;border-radius:18px;background:#191517;color:#f3eeee;font-size:26px;display:grid;place-items:center}
-.bell{border-radius:50%;position:relative}.bell sup{position:absolute;right:-2px;top:-5px;background:#e93640;border-radius:50%;padding:5px 8px;font-size:12px}
-.radio-logo{font-size:34px;color:#ef4444;text-shadow:0 0 18px #f44}
-.radio-content{max-width:680px;margin:0 auto;padding:20px 14px 35px}
-.channel-card,.channel-list{background:linear-gradient(140deg,#1b191a,#111113);border:1px solid #302d30;border-radius:26px;padding:18px;margin-bottom:18px;box-shadow:0 12px 35px #0005}
-.channel-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:17px}.channel-head strong{font-size:19px;margin-right:auto}.connected{color:#36d895;background:#12372b;border-radius:22px;padding:6px 11px;font-size:13px}.sound-toggle,.leave-channel{background:none;border:0;color:#aaa;font-size:14px;padding:8px}
-.radio-lcd{background:#061609;border:3px solid #050805;border-radius:19px;padding:20px;color:#4ecb91;font-family:ui-monospace,monospace;box-shadow:inset 0 0 20px #000}
-.lcd-line{display:flex;justify-content:space-between;font-size:12px;color:#238b5b}.lcd-title{font-size:29px;letter-spacing:4px;font-weight:800;margin:9px 0 12px;color:#74e8b5}.lcd-status{display:flex;align-items:center;gap:12px;flex-wrap:wrap;font-size:14px}.lcd-status b{padding:7px 11px;border:1px solid #1b7847;border-radius:7px;background:#0c301b}.lcd-bottom{border-top:1px solid #16472b;padding-top:12px;margin-top:14px;font-size:13px}
-.channel-switch{display:grid;grid-template-columns:1fr 1fr;padding:5px;background:#0a0a0c;border:1px solid #29272a;border-radius:16px;margin:18px 0}.channel-switch button{border:0;background:none;color:#999;padding:13px 5px;border-radius:12px;font-weight:700}.channel-switch button.selected{background:#29282a;color:#fff}
-.talk-button{width:100%;min-height:90px;border-radius:24px;border:1px solid #555052;background:#242224;color:#fff;font-size:21px;font-weight:800;touch-action:none}.talk-button.transmitting{background:#173a2a;border-color:#2bc77d;color:#8fffc2;box-shadow:0 0 22px #20b96a44}.talk-hint{text-align:center;color:#777;margin:14px 0 20px;min-height:20px}
-.radio-tabs{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;padding:5px;background:#0a0a0c;border:1px solid #29272a;border-radius:17px}.radio-tabs button{position:relative;background:none;border:0;color:#8c898d;border-radius:12px;padding:12px 2px;font-size:19px}.radio-tabs button span{display:block;font-size:12px;font-weight:700;margin-top:5px}.radio-tabs button.active{background:#302c30;color:#fff}.radio-tabs i{position:absolute;right:5px;top:2px;background:#e43e48;border-radius:50%;font-style:normal;font-size:10px;padding:3px 6px}
-.radio-tab-panel{padding-top:18px}.operator-card,.operator-note{background:#1c1b1d;border:1px solid #333034;border-radius:20px;padding:17px;margin-bottom:14px}.operator-title{color:#48d4a3;font-weight:800;letter-spacing:1px}.operator-name{font-size:18px;margin:5px 0 16px}.operator-release{width:100%;padding:13px;border:1px solid #39363a;border-radius:12px;background:#252326;color:#aaa;font-weight:700}.operator-note{color:#aaa;font-size:13px;line-height:1.5}.status-pad{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:18px 0}.status-key{height:70px;border-radius:16px;background:#17191e;border:1px solid #333;color:#eee;font-size:24px;font-weight:800}.status-key.active{background:#17bd68;color:#062b18;border-color:#17bd68}.status-key[data-code="2"]{color:#35d487}.status-key[data-code="3"]{color:#fbbf24}.status-key[data-code="4"]{color:#fb7185}.status-key[data-code="5"]{color:#60a5fa}.status-key[data-code="6"]{color:#a1a1aa}.status-key:disabled{opacity:.25}
-.rp-emergency{width:100%;padding:17px;border-radius:17px;border:1px solid #7d3035;background:#2b171a;color:#ff8188;font-weight:800;font-size:16px}.channel-list h2{margin-bottom:15px}.channel-row{display:flex;gap:12px;align-items:center;padding:15px 5px;border-top:1px solid #302d30}.channel-row strong{flex:1}.channel-tag{background:#173b2d;color:#8ce5b7;padding:4px 9px;border-radius:7px;font-size:11px}.radio-disclaimer{color:#8c8588;font-size:11px;text-align:center;line-height:1.5;padding:5px 20px 18px}
-@media(max-width:600px){.radio-app{margin:-17px -12px;min-height:calc(100vh - 62px)}.radio-appbar{height:70px}.radio-content{padding:18px 14px 30px}.channel-card,.channel-list{padding:16px;border-radius:23px}.channel-head{gap:7px}.channel-head strong{font-size:17px}.lcd-title{font-size:26px}.talk-button{min-height:84px}.status-key{height:66px}.radio-tabs button span{font-size:11px}}
-</style>
-<style>
-#vxAlertCenter{display:grid;gap:10px;margin:12px 0}
-.vx-alert{border:1px solid #d97706;background:rgba(217,119,6,.10);border-radius:14px;padding:14px;color:inherit}
-.vx-alert.dispatch{border-color:#2563eb;background:rgba(37,99,235,.09)}
-.vx-alert strong{display:block;margin-bottom:5px}
-.vx-alert small{display:block;opacity:.78;margin:5px 0 10px}
-.vx-alert button{margin-top:8px}
-.vx-alert .vx-state{font-weight:700}
+:root{color-scheme:dark;--bg:#090d18;--panel:#111827;--panel2:#172235;--line:#25334a;--text:#f4f7ff;--muted:#91a0b8;--blue:#6d8cff;--cyan:#50d5e8;--green:#42d69a;--orange:#ffad66;--shadow:0 18px 55px #0005}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 75% -10%,#233a6a55,transparent 38%),var(--bg);color:var(--text);font:15px Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh}button,input,textarea{font:inherit}button{cursor:pointer;color:inherit}.shell{max-width:1500px;margin:auto;min-height:100vh;display:grid;grid-template-columns:245px minmax(0,1fr) 300px;gap:22px;padding:0 22px}.sidebar{position:sticky;top:0;height:100vh;padding:25px 0;display:flex;flex-direction:column;border-right:1px solid #ffffff0d}.brand{display:flex;align-items:center;gap:11px;font-weight:900;letter-spacing:2px;font-size:21px;padding:4px 14px 28px}.brandmark{width:37px;height:37px;border-radius:12px;background:linear-gradient(140deg,#7794ff,#47d7e8);display:grid;place-items:center;color:#07101e;font-weight:1000;box-shadow:0 5px 25px #5d8cff55}.brand small{display:block;color:var(--muted);font-size:9px;letter-spacing:3px;margin-top:2px}.nav-label{font-size:10px;letter-spacing:1.7px;color:#66758d;padding:18px 15px 7px}.nav{display:grid;gap:5px}.nav button{display:flex;align-items:center;gap:13px;border:1px solid transparent;background:transparent;color:#9eabc0;padding:12px 14px;border-radius:12px;text-align:left;transition:.18s}.nav button:hover,.nav button.active{background:#1b2940;border-color:#2d4161;color:white}.nav .ico{width:21px;text-align:center;font-size:17px}.side-bottom{margin-top:auto;padding:12px}.mini-card{border:1px solid var(--line);border-radius:16px;background:linear-gradient(145deg,#17253a,#101827);padding:15px}.mini-card b{display:block;margin-bottom:6px}.mini-card p{color:var(--muted);font-size:12px;line-height:1.5;margin:0 0 12px}.main{min-width:0;padding:24px 0 60px}.topbar{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:24px}.eyebrow{font-size:10px;letter-spacing:2px;color:var(--cyan);font-weight:800}.topbar h1{font-size:25px;margin:5px 0 0;letter-spacing:-.7px}.top-actions{display:flex;align-items:center;gap:10px}.clock{font-variant-numeric:tabular-nums;color:#c5d2e7;font-size:13px;background:#111b2b;border:1px solid var(--line);border-radius:11px;padding:9px 12px}.avatar{width:38px;height:38px;border-radius:50%;background:linear-gradient(135deg,#83a0ff,#54d8df);display:grid;place-items:center;color:#08101d;font-weight:900}.page{display:none;animation:fade .2s ease}.page.active{display:block}@keyframes fade{from{opacity:.5;transform:translateY(4px)}to{opacity:1;transform:none}}.hero{position:relative;overflow:hidden;border:1px solid #354c75;border-radius:23px;padding:27px;background:linear-gradient(110deg,#172746 0%,#142139 53%,#172b39 100%);box-shadow:var(--shadow);margin-bottom:20px}.hero:after{content:"";position:absolute;width:270px;height:270px;border-radius:50%;right:-50px;top:-115px;background:radial-gradient(circle,#61d7e655,transparent 67%)}.hero-content{position:relative;z-index:1;max-width:520px}.hero h2{font-size:clamp(25px,4vw,36px);line-height:1.12;margin:9px 0 10px;letter-spacing:-1px}.hero p{color:#b4c3da;line-height:1.6;margin:0 0 18px;max-width:470px}.btn{border:0;border-radius:11px;padding:11px 15px;font-weight:750;background:linear-gradient(120deg,#7895ff,#51d5e5);color:#07101d;box-shadow:0 7px 20px #5d8cff25}.btn:hover{filter:brightness(1.08);transform:translateY(-1px)}.btn.secondary{background:#1c2a40;color:#e5edff;border:1px solid #344661;box-shadow:none}.btn.ghost{background:transparent;color:#b9c9df;border:1px solid var(--line);box-shadow:none}.btn.small{padding:8px 11px;font-size:12px}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:0 0 23px}.stat{background:#111a29;border:1px solid var(--line);border-radius:15px;padding:15px}.stat strong{font-size:22px;display:block;margin-top:5px}.stat span{font-size:11px;color:var(--muted)}.section-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:23px 0 12px}.section-head h2{font-size:17px;margin:0}.muted{color:var(--muted)}.feed{display:grid;gap:13px}.post,.panel{background:linear-gradient(145deg,#131e30,#101827);border:1px solid var(--line);border-radius:17px;padding:17px}.post-head{display:flex;align-items:center;gap:10px}.post-avatar{width:36px;height:36px;border-radius:12px;background:#25395c;display:grid;place-items:center;font-weight:850}.post-meta{flex:1;min-width:0}.post-meta b{display:block;font-size:13px}.post-meta span{font-size:11px;color:var(--muted)}.tag{font-size:10px;border:1px solid #344966;color:#a9c7ff;border-radius:20px;padding:5px 8px}.post p{line-height:1.6;color:#d0d9e8;font-size:13px;margin:14px 0}.post-actions{display:flex;gap:8px;border-top:1px solid #ffffff0c;padding-top:12px}.post-actions button{background:transparent;border:0;color:#93a4bd;font-size:12px;padding:4px 8px}.post-actions button:hover,.post-actions button.liked{color:#ff8299}.rightbar{padding:25px 0;display:grid;align-content:start;gap:15px}.right-panel{background:#111a29;border:1px solid var(--line);border-radius:17px;padding:16px}.right-panel h3{font-size:13px;margin:0 0 13px}.friend{display:flex;align-items:center;gap:10px;margin:12px 0}.friend .post-avatar{width:32px;height:32px;border-radius:50%;font-size:11px}.friend b{font-size:12px;display:block}.friend span{font-size:10px;color:var(--muted)}.online{width:7px;height:7px;background:var(--green);border-radius:50%;margin-left:auto}.quick{display:grid;gap:8px}.quick button{display:flex;align-items:center;justify-content:space-between;background:#172338;border:1px solid #293a54;border-radius:10px;padding:10px;font-size:12px;text-align:left}.quick button span{color:var(--cyan)}.composer textarea{width:100%;resize:vertical;min-height:85px;background:#0c1422;color:var(--text);border:1px solid var(--line);border-radius:12px;padding:12px;outline:none}.composer textarea:focus,.field:focus{border-color:#6d8cff}.composer-foot{display:flex;justify-content:space-between;align-items:center;margin-top:10px;gap:8px}.field{width:100%;background:#0b1422;color:var(--text);border:1px solid var(--line);border-radius:10px;padding:11px;outline:none}.form-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}.mapbox{height:390px;border:1px solid #344762;border-radius:18px;overflow:hidden;position:relative;background-color:#101d2b;background-image:linear-gradient(30deg,transparent 47%,#29435b 48%,#29435b 49%,transparent 50%),linear-gradient(120deg,transparent 47%,#253c51 48%,#253c51 49%,transparent 50%),linear-gradient(#1b2c3d 1px,transparent 1px),linear-gradient(90deg,#1b2c3d 1px,transparent 1px);background-size:190px 160px,230px 190px,42px 42px,42px 42px}.map-road{position:absolute;height:10px;background:#405267;border:2px solid #65778c;border-radius:20px;transform:rotate(-18deg);width:120%;left:-10%;top:48%;opacity:.55}.map-road.two{transform:rotate(32deg);top:25%;left:-5%}.map-pin{position:absolute;display:flex;align-items:center;gap:7px;background:#0c1422eF;border:1px solid #4d6688;padding:6px 9px;border-radius:20px;font-size:11px;box-shadow:0 5px 15px #0007}.map-pin i{width:8px;height:8px;border-radius:50%;background:var(--cyan);box-shadow:0 0 10px var(--cyan)}.map-overlay{position:absolute;bottom:13px;left:13px;right:13px;background:#09111ddd;border:1px solid #ffffff20;border-radius:12px;padding:12px;font-size:12px;color:#bdcbe0}.map-privacy{display:flex;gap:9px;align-items:flex-start;background:#172438;border:1px solid #344968;border-radius:13px;padding:13px;margin-top:12px;color:#b8c8dd;font-size:12px;line-height:1.5}.map-privacy b{color:#fff}.device{display:flex;align-items:center;justify-content:space-between;gap:10px;background:#0e1929;border:1px solid var(--line);border-radius:13px;padding:13px;margin:9px 0}.device b{font-size:13px;display:block}.device small{color:var(--muted)}.toggle{width:44px;height:25px;border:0;border-radius:20px;background:#3a4659;padding:3px;transition:.2s}.toggle:after{content:"";display:block;width:19px;height:19px;background:white;border-radius:50%;transition:.2s}.toggle.on{background:#238c72}.toggle.on:after{transform:translateX(19px)}.notice{border:1px solid #72552d;background:#332719;color:#f4d29c;padding:12px;border-radius:12px;font-size:12px;line-height:1.5}.empty{padding:25px;text-align:center;color:var(--muted);border:1px dashed #34445c;border-radius:13px}.profile-cover{height:145px;border-radius:18px;background:linear-gradient(110deg,#253b68,#1a4553);border:1px solid #3c557d}.profile-head{display:flex;align-items:end;gap:14px;margin:-35px 18px 16px;position:relative}.profile-head .avatar{width:75px;height:75px;border:4px solid #111a29;font-size:23px}.profile-head h2{margin:0 0 4px}.profile-head p{margin:0;color:var(--muted);font-size:12px}.mobile-nav{display:none}
+@media(max-width:1120px){.shell{grid-template-columns:210px minmax(0,1fr)}.rightbar{display:none}}
+@media(max-width:720px){.shell{display:block;padding:0 14px}.sidebar{position:fixed;z-index:20;top:auto;bottom:0;left:0;right:0;width:100%;height:68px;padding:5px 7px calc(5px + env(safe-area-inset-bottom));background:#0b1220f5;border-top:1px solid var(--line);border-right:0;backdrop-filter:blur(16px)}.brand,.nav-label,.side-bottom{display:none}.nav{display:grid;grid-template-columns:repeat(5,1fr);gap:2px;height:100%}.nav button{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:3px;padding:5px 1px;font-size:9px;border-radius:9px}.nav .ico{font-size:17px}.main{padding:17px 0 90px}.topbar{margin-bottom:16px}.topbar h1{font-size:21px}.clock{font-size:11px;padding:8px}.hero{padding:21px;border-radius:18px}.hero h2{font-size:27px}.stats{gap:7px}.stat{padding:11px}.stat strong{font-size:18px}.stat span{font-size:9px}.post,.panel{padding:14px}.mapbox{height:330px}.form-row{grid-template-columns:1fr}.profile-head{margin-left:10px}.profile-cover{height:120px}}
 </style>
 </head>
 <body>
-<header><div><div class="brand">VEXORA <span>LEITSTELLE</span></div><div class="sub">VEXORA RP · FUNKLEITSTELLE</div></div><span class="pill">FUNKDIENST</span></header>
-<div class="layout">
-<aside><nav>
-<button class="active" data-page="dashboard">▦ Übersicht</button><button data-page="incidents">⚑ Einsätze</button><button data-page="units">◈ Fahrzeuge & Einheiten</button><button data-page="radio">⌁ Funkübersicht</button>
-</nav><p class="sub" style="padding:12px">Version 0.1 · VEXORA RP</p></aside>
-<main>
-<section id="dashboard" class="page active">
-<div class="top"><div><h1>Leitstellenübersicht</h1><div class="muted">Willkommen in der VEXORA-RP-Leitstelle.</div></div><button class="primary" onclick="openIncident()">+ Neuer Einsatz</button></div>
-<div class="notice">VEXORA RP · Roblox-Rollenspiel. Nicht für echte Notfälle oder echte Leitstellen.</div>
-<div class="grid"><div class="card"><div class="muted">Offene Einsätze</div><div class="stat" id="statIncidents">0</div></div><div class="card"><div class="muted">Verfügbare Einheiten</div><div class="stat" id="statFree">0</div></div><div class="card"><div class="muted">Im Einsatz</div><div class="stat" id="statBusy">0</div></div><div class="card"><div class="muted">Einheiten gesamt</div><div class="stat" id="statUnits">0</div></div></div>
-<div class="section"><div class="sectionhead"><h2>Aktuelle Einsätze</h2><button class="secondary" onclick="showPage('incidents')">Alle anzeigen</button></div><div class="card" id="recentIncidents"></div></div>
-</section>
-<section id="incidents" class="page"><div class="top"><div><h1>Einsatzverwaltung</h1><div class="muted">Einsätze erfassen und Einheiten disponieren.</div></div><button class="primary" onclick="openIncident()">+ Einsatz anlegen</button></div><div class="notice">Einsatzübersicht und Funkstatus.</div><div class="card section" id="incidentTable"></div></section>
-<section id="units" class="page"><div class="top"><div><h1>Fahrzeuge & Einheiten</h1><div class="muted">Status der RP-Einheiten verwalten.</div></div><button class="primary" onclick="openUnit()">+ Einheit hinzufügen</button></div><div class="section unitlist" id="unitList"></div></section>
-<section id="radio" class="page radio-app">
- <div class="radio-appbar"><div class="radio-menu">☰</div><div class="radio-logo">◉</div><button class="bell" type="button" onclick="radioNotice('Keine neuen Meldungen.')">♧ <sup>3</sup></button></div>
- <div class="radio-content">
-  <div class="channel-card">
-   <div class="channel-head"><strong>▣ <span id="channelName">Zentrale</span></strong><span class="connected">Verbunden</span><button class="sound-toggle" id="soundToggle" type="button" onclick="toggleRadioSound()">◖))</button><button class="leave-channel" type="button" onclick="radioNotice('Du bleibst im lokalen Demo-Kanal.')">Verlassen</button></div>
-   <div class="radio-lcd"><div class="lcd-line"><span>▲ VERBUNDEN</span><span id="lcdChannel">Zentrale</span></div><div class="lcd-title">LEITSTELLE</div><div class="lcd-status"><b id="lcdCode">ST 2</b><span id="lcdStatus">Einsatzbereit über Funk</span></div><div class="lcd-bottom" id="lcdBottom">KANAL FREI</div></div>
-   <div class="channel-switch"><button class="selected" id="centralChannel" type="button" onclick="setRadioChannel('Zentrale')">Nur Zentrale</button><button id="allChannels" type="button" onclick="setRadioChannel('Alle Kanäle')">♧ Alle Kanäle</button></div>
-   <button class="talk-button" id="pttButton" type="button">🎙 Halten zum Sprechen</button>
-   <div class="talk-hint" id="radioStatus">Knopf gedrückt halten zum Sprechen</div>
-   <div class="radio-tabs" role="tablist"><button class="active" data-radio-tab="device">♧<span>Gerät</span></button><button data-radio-tab="report">●<span>Melden</span></button><button data-radio-tab="dispatch">♧<span>Leitstelle</span></button><button data-radio-tab="people">♟<span>Im Funk</span><i>1</i></button><button data-radio-tab="sound">☷<span>Ton</span></button></div>
-   <div class="radio-tab-panel" id="radioTabPanel">
-    <div class="operator-card"><div class="operator-title">◉ LEITSTELLE</div><div class="operator-name" id="dispatcherState">Leitstellenplatz ist nicht besetzt</div><button type="button" class="operator-release" id="dispatcherClaim" onclick="claimDispatcher()">Leitstelle übernehmen</button><button type="button" class="operator-release" id="dispatcherRelease" onclick="releaseDispatcher()" style="margin-top:8px">Leitstelle abgeben</button><button type="button" class="operator-release" onclick="sendDispatch()" style="margin-top:8px">Melder alarmieren</button></div>
-    <div class="operator-note">▥ Wähle deinen Funkstatus über die Zifferntasten aus.</div>
-    <div class="status-pad" id="statusPad"></div>
-    <button class="rp-emergency" type="button" onclick="openEmergency()">⚠ Notfall</button>
-   </div>
+<div class="shell">
+<aside class="sidebar">
+ <div class="brand"><div class="brandmark">V</div><div>VEXORA<small>COMMUNITY HUB</small></div></div>
+ <div class="nav-label">COMMUNITY</div>
+ <nav class="nav" id="nav">
+  <button class="active" data-page="home"><span class="ico">⌂</span>Startseite</button>
+  <button data-page="feed"><span class="ico">▤</span>Community</button>
+  <button data-page="friends"><span class="ico">♧</span>Freunde</button>
+  <button data-page="map"><span class="ico">⌖</span>Gemeinsame Karte</button>
+  <button data-page="garage"><span class="ico">⚡</span>Garage & Smart Home</button>
+  <button data-page="profile"><span class="ico">◉</span>Mein Profil</button>
+ </nav>
+ <div class="nav-label">VEXORA</div>
+ <nav class="nav"><button id="botLink"><span class="ico">✦</span>VEXORA Bot öffnen ↗</button></nav>
+ <div class="side-bottom"><div class="mini-card"><b>Deine Community.</b><p>Gaming, Motorräder, E-Scooter, Fahrräder und Motorroller – alles an einem Ort.</p><button class="btn small" data-go="feed">Community entdecken</button></div></div>
+</aside>
+<main class="main">
+ <div class="topbar"><div><div class="eyebrow">DEIN DIGITALER TREFFPUNKT</div><h1 id="pageTitle">Willkommen bei VEXORA</h1></div><div class="top-actions"><div class="clock" id="clock">--:--:--</div><div class="avatar" title="Dein Profil">V</div></div></div>
+ <section class="page active" id="page-home">
+  <div class="hero"><div class="hero-content"><div class="eyebrow">GAMING • RIDING • COMMUNITY</div><h2>Deine Leute.<br>Deine Welt. Dein VEXORA.</h2><p>Verbinde dich mit Gamern und Zweiradfans, teile deine Erlebnisse und plane gemeinsame Sessions und Touren.</p><button class="btn" data-go="feed">Community entdecken →</button></div></div>
+  <div class="stats"><div class="stat"><span>DEIN STATUS</span><strong>Online</strong><span>Lokale Vorschau</span></div><div class="stat"><span>COMMUNITY-BEREICHE</span><strong>04</strong><span>Gaming & Zweiräder</span></div><div class="stat"><span>UHRZEIT</span><strong id="statTime">--:--</strong><span>Deine lokale Zeit</span></div></div>
+  <div class="section-head"><h2>Was geht in VEXORA?</h2><span class="muted" style="font-size:11px">Deine Startübersicht</span></div>
+  <div class="feed">
+   <article class="post"><div class="post-head"><div class="post-avatar">🎮</div><div class="post-meta"><b>Gaming-Community</b><span>Dein Platz für Games, Teams und Sessions</span></div><span class="tag">GAMING</span></div><p>Finde Mitspieler, teile deine Gaming-Momente und verabrede dich mit deiner Crew.</p><div class="post-actions"><button data-go="feed">Community öffnen →</button></div></article>
+   <article class="post"><div class="post-head"><div class="post-avatar">🏍️</div><div class="post-meta"><b>Zweirad-Community</b><span>Motorrad • E-Scooter • Fahrrad • Roller</span></div><span class="tag">RIDING</span></div><p>Teile Touren, Bilder und Tipps – und entdecke andere Zweiradfahrer.</p><div class="post-actions"><button data-go="map">Karte ansehen →</button></div></article>
   </div>
-  <div id="vxAlertCenter" aria-live="polite"></div>
-  <div class="channel-list"><h2>Funkkanäle</h2><div class="channel-row"><span>▥</span><strong>Zentrale</strong><span class="connected">Verbunden</span><span class="channel-tag">RP</span></div><div class="channel-row"><span>▥</span><strong>Polizei</strong><span class="muted">Nicht verbunden</span></div><div class="channel-row"><span>▥</span><strong>Feuerwehr</strong><span class="muted">Nicht verbunden</span></div><div class="channel-row"><span>▥</span><strong>Rettungsdienst</strong><span class="muted">Nicht verbunden</span></div></div>
-  <div class="radio-disclaimer">VEXORA RP · Funkdienst für den Roblox-Rollenspielserver.</div>
- </div>
-</section>
-</main></div>
-<div class="modal" id="incidentModal"><div class="dialog"><h2>Neuen Einsatz erstellen</h2><form id="incidentForm"><label>Einsatzstichwort</label><input name="type" required placeholder="z. B. Notfall"><label>Wer meldet den Notfall? (Funkrufname)</label><input name="caller" required placeholder="z. B. POL-1/1 oder Benutzername"><div class="formgrid"><div><label>Adresse / Ort (RP)</label><input name="address" required placeholder="Straße, Stadtteil"></div><div><label>Priorität</label><select name="priority"><option>Normal</option><option>Hoch</option><option>Dringend</option></select></div></div><label>Abteilung</label><select name="department"><option>Polizei</option><option>Feuerwehr</option><option>Rettungsdienst</option></select><div class="dialogfoot"><button type="button" class="secondary" onclick="closeModal('incidentModal')">Abbrechen</button><button class="primary">Einsatz speichern</button></div></form></div></div>
-<div class="modal" id="unitModal"><div class="dialog"><h2>Einheit hinzufügen</h2><form id="unitForm"><label>Funkrufname</label><input name="name" required placeholder="z. B. POL-1/ da"><label>Abteilung</label><select name="department"><option>Polizei</option><option>Feuerwehr</option><option>Rettungsdienst</option></select><label>Status</label><select name="status"><option>1 – Frei (über Funk)</option><option>2 – Einsatzbereit</option><option>3 – Einsatz übernommen</option><option>4 – Am Einsatzort</option><option>5 – Sprechwunsch</option><option>6 – Nicht verfügbar</option></select><div class="dialogfoot"><button type="button" class="secondary" onclick="closeModal('unitModal')">Abbrechen</button><button class="primary">Einheit speichern</button></div></form></div></div>
+ </section>
+ <section class="page" id="page-feed">
+  <div class="section-head" style="margin-top:0"><div><div class="eyebrow">DEIN FEED</div><h2>Community-Beiträge</h2></div><span class="tag">VEXORA HUB</span></div>
+  <div class="panel composer"><b>Was möchtest du teilen?</b><p class="muted" style="font-size:12px;margin:5px 0 12px">In dieser Vorschau werden Beiträge nur auf diesem Gerät gespeichert.</p><textarea id="postText" placeholder="Schreib etwas über dein Game, deine Tour oder dein Setup …"></textarea><div class="composer-foot"><select id="postCategory" class="field" style="max-width:180px"><option>Gaming</option><option>Zweirad</option><option>Setup</option><option>Allgemein</option></select><button class="btn small" id="publishPost">Beitrag erstellen</button></div></div>
+  <div class="section-head"><h2>Aktuelle Beiträge</h2><span class="muted" id="postCount" style="font-size:11px">2 Beiträge</span></div><div class="feed" id="feedList">
+   <article class="post"><div class="post-head"><div class="post-avatar">🎮</div><div class="post-meta"><b>VEXORA Team</b><span>Willkommen in der Community</span></div><span class="tag">GAMING</span></div><p>Hier ist Platz für deine Gaming-Highlights, neue Setups und gemeinsame Spielrunden. Schön, dass du dabei bist!</p><div class="post-actions"><button>♡ Gefällt mir</button><button>Antworten</button></div></article>
+   <article class="post"><div class="post-head"><div class="post-avatar">🛵</div><div class="post-meta"><b>VEXORA Team</b><span>Für alle Zweiradfans</span></div><span class="tag">ZWEIRAD</span></div><p>Ob Motorrad, E-Scooter, Fahrrad oder Motorroller: Teile deine Leidenschaft und entdecke die Community.</p><div class="post-actions"><button>♡ Gefällt mir</button><button>Antworten</button></div></article>
+  </div>
+ </section>
+ <section class="page" id="page-friends">
+  <div class="eyebrow">DEINE CREW</div><div class="section-head" style="margin-top:5px"><h2>Freunde & Verbindungen</h2></div>
+  <div class="notice">Freundesliste und Einladungen sind hier zunächst eine lokale Vorschau. Für echte Konten und geräteübergreifende Freundschaften braucht VEXORA später eine sichere Anmeldung und Datenbank.</div>
+  <div class="panel"><h3 style="margin:0 0 12px">Freund hinzufügen</h3><div class="form-row"><input class="field" id="friendName" placeholder="VEXORA-Name eingeben"><button class="btn" id="addFriend">Einladung vormerken</button></div><div id="friendMsg" class="muted" style="font-size:12px;margin-top:9px"></div></div>
+  <div class="section-head"><h2>Beispiel-Freunde</h2><span class="muted" style="font-size:11px">Demo-Daten</span></div>
+  <div class="panel" id="friendList"><div class="friend"><div class="post-avatar">A</div><div><b>Alex_Rider</b><span>Mag Motorräder</span></div><i class="online"></i></div><div class="friend"><div class="post-avatar">G</div><div><b>GameNova</b><span>Gaming-Crew</span></div><i class="online"></i></div><div class="friend"><div class="post-avatar">M</div><div><b>MaxDrive</b><span>E-Scooter & Technik</span></div><i class="online"></i></div></div>
+ </section>
+ <section class="page" id="page-map">
+  <div class="eyebrow">ZUSAMMEN UNTERWEGS</div><div class="section-head" style="margin-top:5px"><h2>Gemeinsame Karte</h2><span class="tag">KARTEN-DEMO</span></div>
+  <div class="mapbox"><div class="map-road"></div><div class="map-road two"></div><div class="map-pin" style="left:19%;top:26%"><i></i>Du (Demo)</div><div class="map-pin" style="left:57%;top:54%"><i style="background:#8c9cff;box-shadow:0 0 10px #8c9cff"></i>Freund (Demo)</div><div class="map-pin" style="left:38%;top:72%"><i style="background:#ffbd75;box-shadow:0 0 10px #ffbd75"></i>Treffpunkt</div><div class="map-overlay"><b>VEXORA Gruppenkarte</b><br>Illustrative Demo-Karte – keine echten Standorte oder Routen.</div></div>
+  <div class="map-privacy"><span>🔒</span><div><b>Privatsphäre zuerst</b><br>Live-Standort ist noch nicht aktiviert. Später soll jede Person das Teilen selbst und freiwillig starten und jederzeit stoppen können. Keine Standortfreigabe im Hintergrund.</div></div>
+  <div class="section-head"><h2>Gemeinsam planen</h2></div><div class="panel"><p class="muted" style="font-size:13px;line-height:1.6;margin-top:0">Die echte Gruppenkarte benötigt später Kartenanbieter, Anmeldung, Einladungen und eine sichere Standortfreigabe mit klarer Zustimmung aller Beteiligten.</p><button class="btn secondary" disabled style="opacity:.55;cursor:not-allowed">Live-Standort – kommt später</button></div>
+ </section>
+ <section class="page" id="page-garage">
+  <div class="eyebrow">DEIN SETUP</div><div class="section-head" style="margin-top:5px"><h2>Garage & Smart Home</h2></div>
+  <div class="notice">Diese Schalter sind nur eine Design-Demo. Sie steuern keine echten LEDs, Geräte oder Stromkreise.</div>
+  <div class="panel"><h3 style="margin:0 0 4px">Smart-Home-Zentrale</h3><p class="muted" style="font-size:12px;margin:0 0 14px">Vorschau für spätere Verbindungen mit kompatiblen LED-Controllern und Smart-Home-Systemen.</p>
+   <div class="device"><div><b>LED-Setup – Gaming Desk</b><small>Demo-Steuerung</small></div><button class="toggle" aria-label="LED-Setup umschalten"></button></div>
+   <div class="device"><div><b>Ambientebeleuchtung</b><small>Demo-Steuerung</small></div><button class="toggle" aria-label="Ambientebeleuchtung umschalten"></button></div>
+   <div class="device"><div><b>Zimmer-Beleuchtung</b><small>Demo-Steuerung</small></div><button class="toggle" aria-label="Zimmer-Beleuchtung umschalten"></button></div>
+  </div>
+  <div class="section-head"><h2>Deine Zweirad-Garage</h2></div><div class="panel"><div class="form-row"><div><label for="rideType" class="muted">Fahrzeugtyp</label><select class="field" id="rideType"><option>Motorrad</option><option>E-Scooter</option><option>Fahrrad</option><option>Motorroller</option></select></div><div><label for="rideName" class="muted">Name / Modell</label><input class="field" id="rideName" placeholder="z. B. Mein Bike"></div></div><button class="btn small" id="saveRide" style="margin-top:12px">Fahrzeug lokal speichern</button><div id="rideSaved" class="muted" style="font-size:12px;margin-top:10px"></div></div>
+ </section>
+ <section class="page" id="page-profile">
+  <div class="eyebrow">DEIN AUFTRITT</div><div class="section-head" style="margin-top:5px"><h2>Mein Profil</h2></div>
+  <div class="panel"><div class="profile-cover"></div><div class="profile-head"><div class="avatar">V</div><div><h2 id="profileDisplay">VEXORA Member</h2><p>Gaming & Zweirad-Community</p></div></div><label for="profileName">Dein Anzeigename</label><input class="field" id="profileName" placeholder="VEXORA Member" maxlength="28"><label for="profileBio">Über dich</label><textarea class="field" id="profileBio" placeholder="Welche Games spielst du? Was fährst du?" style="min-height:90px"></textarea><button class="btn" id="saveProfile" style="margin-top:12px">Profil lokal speichern</button><p class="muted" style="font-size:11px;line-height:1.5">Deine Angaben werden in dieser Demo nur im lokalen Browser gespeichert. Es gibt noch kein öffentliches Benutzerkonto.</p></div>
+ </section>
+</main>
+<aside class="rightbar">
+ <div class="right-panel"><h3>Dein VEXORA-Assistent</h3><div style="font-size:28px;font-weight:850;letter-spacing:-1px" id="bigClock">--:--</div><div class="muted" id="today" style="font-size:11px;margin:4px 0 14px">Datum wird geladen</div><div class="quick"><button data-go="feed">Community öffnen <span>→</span></button><button data-go="map">Gruppenkarte ansehen <span>→</span></button><button data-go="garage">Smart Home öffnen <span>→</span></button></div></div>
+ <div class="right-panel"><h3>Deine Crew <span class="muted" style="font-weight:400">· Demo</span></h3><div class="friend"><div class="post-avatar">A</div><div><b>Alex_Rider</b><span>Online (Demo)</span></div><i class="online"></i></div><div class="friend"><div class="post-avatar">G</div><div><b>GameNova</b><span>Online (Demo)</span></div><i class="online"></i></div><div class="friend"><div class="post-avatar">M</div><div><b>MaxDrive</b><span>Online (Demo)</span></div><i class="online"></i></div></div>
+ <div class="right-panel"><h3>VEXORA Bot</h3><p class="muted" style="font-size:12px;line-height:1.5">Dein Discord-Bot bleibt ein eigenes Projekt. Du kannst seine bisherige Website separat öffnen.</p><button class="btn small" id="botLinkRight" style="width:100%">VEXORA Bot öffnen ↗</button></div>
+ <div class="right-panel"><h3>Hinweis zum Entwicklungsstand</h3><p class="muted" style="font-size:11px;line-height:1.6;margin:0">Dies ist der erste eigenständige Frontend-Prototyp. Echte Konten, gemeinsame Daten, Live-Karten und Geräteverbindungen werden später sicher angebunden.</p></div>
+</aside>
+</div>
 <script>
-const $=s=>document.querySelector(s);let incidents=JSON.parse(localStorage.getItem('vx_incidents')||'[]');let units=JSON.parse(localStorage.getItem('vx_units')||'[]');
-if(!units.length){units=[{name:'POL-1/1',department:'Polizei',status:'2 – Einsatzbereit'},{name:'FW-1/1',department:'Feuerwehr',status:'2 – Einsatzbereit'},{name:'RD-1/1',department:'Rettungsdienst',status:'2 – Einsatzbereit'}];save()}
-function save(){localStorage.setItem('vx_incidents',JSON.stringify(incidents));localStorage.setItem('vx_units',JSON.stringify(units));render()}
-function showPage(id){document.querySelectorAll('.page').forEach(x=>x.classList.toggle('active',x.id===id));document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('active',x.dataset.page===id))}
-document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>showPage(b.dataset.page));
-function openIncident(){$('#incidentModal').classList.add('open')}function openEmergency(){if(typeof isDispatcher==='function'&&isDispatcher()){radioNotice('Die Leitstelle kann keinen eigenen Melder-Notfall auslösen.');return}const caller=localStorage.getItem('vx_dienstnummer')||(units[0]&&units[0].name)||'OHNE-DIENSTNUMMER';const item={id:Date.now(),number:nextIncidentNumber(),type:'PANIKALARM',caller,department:(units.find(u=>u.name===caller)||units[0]||{}).department||'Unbekannt',priority:'SOFORT',address:'Standort nicht übermittelt',created:new Date().toLocaleString('de-DE'),status:'Offen'};incidents.unshift(item);playDispatchAlarm();save();showDispatchAlert(item);if(radioBus)radioBus.postMessage({kind:'notfall',item});radioNotice('PANIKALARM · '+item.number+' · '+caller)}function openUnit(){$('#unitModal').classList.add('open')}function closeModal(id){$('#'+id).classList.remove('open')}
-let incidentCounter=Number(localStorage.getItem('vx_incident_counter')||0);
-function nextIncidentNumber(){incidentCounter++;localStorage.setItem('vx_incident_counter',String(incidentCounter));return 'VX-'+new Date().getFullYear()+'-'+String(incidentCounter).padStart(4,'0')}
-let radioAudioContext=null;
-function getRadioAudio(){const A=window.AudioContext||window.webkitAudioContext;if(!A)return null;if(!radioAudioContext)radioAudioContext=new A();if(radioAudioContext.state==='suspended')radioAudioContext.resume();return radioAudioContext}
-function radioStatic(ctx,when,duration,level){const length=Math.max(1,Math.floor(ctx.sampleRate*duration));const buffer=ctx.createBuffer(1,length,ctx.sampleRate);const data=buffer.getChannelData(0);for(let i=0;i<length;i++)data[i]=(Math.random()*2-1);const src=ctx.createBufferSource();src.buffer=buffer;const filter=ctx.createBiquadFilter();filter.type='bandpass';filter.frequency.value=1450;filter.Q.value=.7;const gain=ctx.createGain();gain.gain.setValueAtTime(.0001,when);gain.gain.linearRampToValueAtTime(level,when+.012);gain.gain.setValueAtTime(level,when+duration*.55);gain.gain.exponentialRampToValueAtTime(.0001,when+duration);src.connect(filter);filter.connect(gain);gain.connect(ctx.destination);src.start(when);src.stop(when+duration)}
-function radioTone(ctx,frequency,when,duration,level,wave){const osc=ctx.createOscillator();const filter=ctx.createBiquadFilter();const gain=ctx.createGain();osc.type=wave||'sine';osc.frequency.setValueAtTime(frequency,when);filter.type='lowpass';filter.frequency.value=2100;gain.gain.setValueAtTime(.0001,when);gain.gain.linearRampToValueAtTime(level,when+.018);gain.gain.setValueAtTime(level,when+duration*.72);gain.gain.exponentialRampToValueAtTime(.0001,when+duration);osc.connect(filter);filter.connect(gain);gain.connect(ctx.destination);osc.start(when);osc.stop(when+duration+.01)}
-function playDispatchAlarm(){if(radioMuted)return;try{const ctx=getRadioAudio();if(!ctx)return;const t=ctx.currentTime;radioStatic(ctx,t,.16,.075);radioTone(ctx,740,t+.19,.34,.12,'sine');radioTone(ctx,590,t+.58,.34,.12,'sine');radioTone(ctx,740,t+.97,.34,.12,'sine');radioTone(ctx,590,t+1.36,.34,.12,'sine');radioStatic(ctx,t+1.76,.22,.065)}catch(e){}}
-function playPttClick(opening){if(radioMuted)return;try{const ctx=getRadioAudio();if(!ctx)return;const t=ctx.currentTime;radioStatic(ctx,t,.085,.055);radioTone(ctx,opening?1250:880,t+.018,.035,.035,'square');radioStatic(ctx,t+.09,.045,.025);if(!opening)radioTone(ctx,620,t+.11,.065,.025,'sine')}catch(e){}}
-function showDispatchAlert(item){radioNotice('⚠ NOTFALL '+item.number+' · '+(item.caller||'Unbekannt')+' · '+item.address);$('#lcdBottom').textContent='NOTFALL '+item.number;$('#lcdCode').textContent=item.number;$('#lcdStatus').textContent=(item.caller||'Unbekannt')+' · '+item.address;showPage('radio');render()}
-let radioBus=null;try{radioBus=new BroadcastChannel('vexora-radio');radioBus.onmessage=e=>{const d=e.data||{};if(d.kind==='notfall')showDispatchAlert(d.item);if(d.kind==='dispatch'){radioNotice('ALARM VON LEITSTELLE · '+d.message);$('#lcdBottom').textContent='ALARM · '+d.number;$('#lcdStatus').textContent=d.message;playDispatchAlarm();const feed=$('#dispatchFeed');if(feed)feed.textContent='Alarmierung: '+d.message+' · '+d.number;}if(d.kind==='emergency-report'){radioNotice('NEUER NOTRUF · '+d.item.number+' · '+d.item.caller);playDispatchAlarm();}}}catch(e){}
-const DISPATCH_KEY='vx_dispatcher_lock';const sessionId='VX-'+Math.random().toString(36).slice(2)+Date.now();
-function dispatcherLock(){try{return JSON.parse(localStorage.getItem(DISPATCH_KEY)||'null')}catch(e){return null}}
-function isDispatcher(){const l=dispatcherLock();return !!(l&&l.expires>Date.now()&&l.id===sessionId)}
-function refreshDispatcher(){const l=dispatcherLock();const busy=l&&l.expires>Date.now();const state=$('#dispatcherState');if(state)state.textContent=busy?(l.id===sessionId?'Du bist aktuell die Leitstelle.':'Leitstelle ist bereits besetzt.'):'Leitstellenplatz ist frei.';const claim=$('#dispatcherClaim');if(claim)claim.disabled=!!(busy&&l.id!==sessionId);const release=$('#dispatcherRelease');if(release)release.disabled=!isDispatcher()}
-function claimDispatcher(){const l=dispatcherLock();if(l&&l.expires>Date.now()&&l.id!==sessionId){radioNotice('Leitstelle ist bereits besetzt.');refreshDispatcher();return}localStorage.setItem(DISPATCH_KEY,JSON.stringify({id:sessionId,name:'VEXORA RP Leitstelle',expires:Date.now()+30000}));refreshDispatcher();radioNotice('Leitstellenplatz übernommen.')}
-function releaseDispatcher(){if(!isDispatcher()){radioNotice('Du hast den Leitstellenplatz nicht.');return}localStorage.removeItem(DISPATCH_KEY);refreshDispatcher();radioNotice('Leitstellenplatz freigegeben.')}
-setInterval(()=>{if(isDispatcher()){const l=dispatcherLock();localStorage.setItem(DISPATCH_KEY,JSON.stringify({...l,expires:Date.now()+30000}))}refreshDispatcher()},10000);
-window.addEventListener('storage',e=>{if(e.key===DISPATCH_KEY)refreshDispatcher()});
-function sendDispatch(){if(!isDispatcher()){radioNotice('Nur die besetzte Leitstelle darf Melder alarmieren.');return}const message=prompt('Alarmtext für alle Melder im RP eingeben:','Einsatz für alle Einheiten');if(!message||!message.trim())return;const number='AL-'+Date.now().toString().slice(-6);if(radioBus)radioBus.postMessage({kind:'dispatch',message:message.trim(),number});radioNotice('Alarmierung gesendet · '+number);$('#lcdBottom').textContent='ALARM GESENDET · '+number;const feed=$('#dispatchFeed');if(feed)feed.textContent='Gesendet: '+message.trim()+' · '+number;}
-refreshDispatcher();
-$('#incidentForm').onsubmit=e=>{e.preventDefault();const d=Object.fromEntries(new FormData(e.target));const item={...d,id:Date.now(),number:nextIncidentNumber(),created:new Date().toLocaleString('de-DE')};if(item.caller)localStorage.setItem('vx_caller_name',item.caller);incidents.unshift(item);e.target.reset();closeModal('incidentModal');save();if(item.type.toLowerCase().includes('notfall')){showDispatchAlert(item);if(radioBus)radioBus.postMessage({kind:'notfall',item})}else if(!radioMuted)playStatusBeep()};
-$('#unitForm').onsubmit=e=>{e.preventDefault();units.push(Object.fromEntries(new FormData(e.target)));e.target.reset();closeModal('unitModal');save()};
-function playStatusBeep(code){if(radioMuted)return;try{const ctx=getRadioAudio();if(!ctx)return;const t=ctx.currentTime;const patterns={'1':[880,1175],'2':[740,988],'3':[660,880],'4':[520,780],'5':[1040,780,1040],'6':[440,330]};const notes=patterns[String(code||'2')]||patterns['2'];notes.forEach((hz,i)=>radioTone(ctx,hz,t+i*.105,.075,.045,'sine'));radioStatic(ctx,t+notes.length*.105,.035,.012)}catch(e){}}
-function changeStatus(i,value){units[i].status=value;playStatusBeep(String(value).charAt(0));$('#radioStatus').textContent='STATUS · '+units[i].name+' → '+value;$('#lcdCode').textContent='ST '+String(value).charAt(0);$('#lcdStatus').textContent=String(value).replace(/^\\d+\\s*[–-]\\s*/, '');$('#lcdBottom').textContent='STATUS ÜBERNOMMEN';radioNotice('PIEP-BOOP · '+units[i].name+' → '+value);save()}
-function statusSelect(i){return '<select aria-label="Status von '+esc(units[i].name)+'" onchange="changeStatus('+i+',this.value)">'+['1 – Frei (über Funk)','2 – Einsatzbereit','3 – Einsatz übernommen','4 – Am Einsatzort','5 – Sprechwunsch','6 – Nicht verfügbar'].map(s=>'<option '+(units[i].status===s?'selected':'')+'>'+s+'</option>').join('')+'</select>'}
-function render(){const active=incidents.length;$('#statIncidents').textContent=active;$('#statUnits').textContent=units.length;$('#statFree').textContent=units.filter(u=>u.status.startsWith('1')||u.status.startsWith('2')).length;$('#statBusy').textContent=units.filter(u=>u.status.startsWith('3')||u.status.startsWith('4')).length;
-const rows=incidents.map(x=>'<tr><td>'+esc(x.number||('#'+x.id.toString().slice(-5)))+'</td><td>'+esc(x.type)+'</td><td>'+esc(x.caller||'—')+'</td><td>'+esc(x.address)+'</td><td>'+esc(x.department)+'</td><td><span class="pill">'+esc(x.priority)+'</span></td><td>'+x.created+'</td><td><button class="secondary" onclick="removeIncident('+x.id+')">Abschließen</button></td></tr>').join('');
-const table=rows?'<table><thead><tr><th>Nr.</th><th>Stichwort</th><th>Melder</th><th>Ort</th><th>Abteilung</th><th>Priorität</th><th>Erstellt</th><th>Aktion</th></tr></thead><tbody>'+rows+'</tbody></table>':'<div class="empty">Noch keine Einsätze vorhanden.</div>';
-$('#incidentTable').innerHTML=table;$('#recentIncidents').innerHTML=incidents.length?table:'<div class="empty">Aktuell keine offenen Einsätze.</div>';const newest=incidents[0];if(newest&&newest.number&&$('#lcdBottom')&&$('#lcdBottom').textContent==='KANAL FREI')$('#lcdBottom').textContent='LETZTER EINSATZ '+newest.number;
-$('#unitList').innerHTML=units.map((u,i)=>'<div class="unit"><strong>'+esc(u.name)+'</strong><div class="muted">'+esc(u.department)+'</div><label>Status ändern</label>'+statusSelect(i)+'</div>').join('')||'<div class="empty">Noch keine Einheiten.</div>'}
-let currentRadioStatus='2';let radioMuted=false;
-function radioNotice(msg){$('#radioStatus').textContent=msg}
-function setRadioChannel(name){$('#channelName').textContent=name;$('#lcdChannel').textContent=name;$('#centralChannel').classList.toggle('selected',name==='Zentrale');$('#allChannels').classList.toggle('selected',name==='Alle Kanäle');playPttClick(true);radioNotice('Kanal gewechselt: '+name)}
-function toggleRadioSound(){radioMuted=!radioMuted;$('#soundToggle').textContent=radioMuted?'🔇':'◖))';radioNotice(radioMuted?'Töne ausgeschaltet.':'Töne eingeschaltet.')}
-function selectRadioStatus(code){if(!isDispatcher()){radioNotice('Status der Leitstelle nur durch den besetzten Leitstellenplatz änderbar.');return}const names={'1':'Frei (über Funk)','2':'Einsatzbereit über Funk','3':'Einsatz übernommen','4':'Am Einsatzort','5':'Sprechwunsch','6':'Nicht verfügbar'};if(!names[code])return;currentRadioStatus=code;$('#lcdCode').textContent='ST '+code;$('#lcdStatus').textContent=names[code];$('#lcdBottom').textContent=code==='5'?'SPRECHWUNSCH AKTIV':'KANAL FREI';document.querySelectorAll('.status-key').forEach(b=>b.classList.toggle('active',b.dataset.code===code));if(units.length){units[0].status=code+' – '+names[code];localStorage.setItem('vx_units',JSON.stringify(units))}if(!radioMuted)playStatusBeep(code);radioNotice('Status geändert: ST '+code+' · '+names[code])}
-const pad=$('#statusPad');if(pad){pad.innerHTML=Array.from({length:9},(_,i)=>'<button class="status-key" data-code="'+(i+1)+'" '+(i>5?'disabled':'')+' type="button">'+(i+1)+'</button>').join('');pad.querySelectorAll('button:not(:disabled)').forEach(b=>b.addEventListener('click',()=>selectRadioStatus(b.dataset.code)));selectRadioStatus(currentRadioStatus)}
-document.querySelectorAll('[data-radio-tab]').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('[data-radio-tab]').forEach(x=>x.classList.toggle('active',x===b));const p=$('#radioTabPanel');const views={device:'<div class="operator-card"><div class="operator-title">◉ LEITSTELLE</div><div class="operator-name" id="dispatcherState">Leitstellenplatz ist nicht besetzt</div><button type="button" class="operator-release" id="dispatcherClaim" onclick="claimDispatcher()">Leitstelle übernehmen</button><button type="button" class="operator-release" id="dispatcherRelease" onclick="releaseDispatcher()" style="margin-top:8px">Leitstelle abgeben</button><button type="button" class="operator-release" onclick="sendDispatch()" style="margin-top:8px">Melder alarmieren</button></div><div class="operator-note">Als Leitstelle kannst du deinen RP-Status über die Ziffern auswählen.</div><div class="status-pad" id="statusPad"></div><button class="rp-emergency" type="button" onclick="openEmergency()">⚠ Notfall</button>',report:'<div class="operator-card"><div class="operator-title">MELDUNG</div><div class="operator-name">Notfall an die Leitstelle</div><button class="operator-release" onclick="openEmergency()">Notfall aufnehmen</button></div>',dispatch:'<div class="operator-card"><div class="operator-title">LEITSTELLE</div><div class="operator-name">Leitstellen-Übersicht</div><div class="operator-note" id="dispatchFeed">Noch keine Alarmierung eingegangen.</div><button class="operator-release" onclick="sendDispatch()">Melder alarmieren</button></div>',people:'<div class="operator-card"><div class="operator-title">IM FUNK</div><div class="operator-name">1 Teilnehmer</div><div class="operator-note">Teilnehmerübersicht</div></div>',sound:'<div class="operator-card"><div class="operator-title">TON-EINSTELLUNGEN</div><div class="operator-name">Funk-Pieptöne</div><button class="operator-release" onclick="toggleRadioSound()">Ton ein / ausschalten</button></div>'};p.innerHTML=views[b.dataset.radioTab];if(b.dataset.radioTab==='device'){refreshDispatcher();const q=$('#statusPad');q.innerHTML=Array.from({length:9},(_,i)=>'<button class="status-key" data-code="'+(i+1)+'" '+(i>5?'disabled':'')+' type="button">'+(i+1)+'</button>').join('');q.querySelectorAll('button:not(:disabled)').forEach(k=>k.addEventListener('click',()=>selectRadioStatus(k.dataset.code)));q.querySelectorAll('button').forEach(k=>k.classList.toggle('active',k.dataset.code===currentRadioStatus))}}));
-const ptt=$('#pttButton');let pttDown=false;function startPtt(e){e.preventDefault();if(pttDown)return;pttDown=true;ptt.classList.add('transmitting');ptt.textContent='● SENDEN';$('#lcdBottom').textContent='SENDEN AKTIV';radioNotice('Sprechtaste gedrückt halten');playPttClick(true)}function stopPtt(){if(!pttDown)return;pttDown=false;ptt.classList.remove('transmitting');ptt.textContent='🎙 Halten zum Sprechen';$('#lcdBottom').textContent='KANAL FREI';radioNotice('Knopf gedrückt halten zum Sprechen');playPttClick(false)}ptt.addEventListener('pointerdown',startPtt);['pointerup','pointerleave','pointercancel'].forEach(ev=>ptt.addEventListener(ev,stopPtt));
-function removeIncident(id){incidents=incidents.filter(x=>x.id!==id);save()}function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}render();
+const botUrl='https://dustinkawasaki.github.io/Vexora-funk/';
+const titles={home:'Willkommen bei VEXORA',feed:'Community-Feed',friends:'Deine Freunde',map:'Gemeinsame Karte',garage:'Garage & Smart Home',profile:'Mein Profil'};
+function go(page){document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id==='page-'+page));document.querySelectorAll('[data-page]').forEach(b=>b.classList.toggle('active',b.dataset.page===page));document.getElementById('pageTitle').textContent=titles[page]||titles.home;window.scrollTo({top:0,behavior:'smooth'});}
+document.querySelectorAll('[data-page]').forEach(b=>b.addEventListener('click',()=>go(b.dataset.page)));
+document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>go(b.dataset.go)));
+function openBot(){window.open(botUrl,'_blank','noopener,noreferrer')}
+document.getElementById('botLink').addEventListener('click',openBot);document.getElementById('botLinkRight').addEventListener('click',openBot);
+function updateClock(){const d=new Date();const time=d.toLocaleTimeString('de-DE',{hour:'2-digit',minute:'2-digit',second:'2-digit'});document.getElementById('clock').textContent=time;document.getElementById('bigClock').textContent=d.toLocaleTimeString('de-DE',{hour:'2-digit',minute:'2-digit'});document.getElementById('statTime').textContent=d.toLocaleTimeString('de-DE',{hour:'2-digit',minute:'2-digit'});document.getElementById('today').textContent=d.toLocaleDateString('de-DE',{weekday:'long',day:'2-digit',month:'long',year:'numeric'});}
+updateClock();setInterval(updateClock,1000);
+const storage={get(k,fallback){try{return JSON.parse(localStorage.getItem('vexora-hub-'+k))??fallback}catch{return fallback}},set(k,v){try{localStorage.setItem('vexora-hub-'+k,JSON.stringify(v))}catch{}}};
+let posts=storage.get('posts',[]);
+function renderPosts(){const list=document.getElementById('feedList');const defaults=list.querySelectorAll('.post[data-user-post]');defaults.forEach(n=>n.remove());posts.slice().reverse().forEach(p=>{const el=document.createElement('article');el.className='post';el.dataset.userPost='1';const head=document.createElement('div');head.className='post-head';const av=document.createElement('div');av.className='post-avatar';av.textContent=(p.name||'V').slice(0,1).toUpperCase();const meta=document.createElement('div');meta.className='post-meta';const name=document.createElement('b');name.textContent=p.name||'VEXORA Member';const date=document.createElement('span');date.textContent=p.date;meta.append(name,date);const tag=document.createElement('span');tag.className='tag';tag.textContent=p.category.toUpperCase();head.append(av,meta,tag);const body=document.createElement('p');body.textContent=p.text;const actions=document.createElement('div');actions.className='post-actions';const like=document.createElement('button');like.textContent='♡ Gefällt mir';like.addEventListener('click',()=>{like.classList.toggle('liked');like.textContent=like.classList.contains('liked')?'♥ Gefällt mir':'♡ Gefällt mir'});actions.append(like);el.append(head,body,actions);list.prepend(el)});document.getElementById('postCount').textContent=(posts.length+2)+' Beiträge';}
+renderPosts();
+document.getElementById('publishPost').addEventListener('click',()=>{const field=document.getElementById('postText');const value=field.value.trim();if(!value){field.focus();return}posts.push({text:value,category:document.getElementById('postCategory').value,name:storage.get('profileName','VEXORA Member'),date:new Date().toLocaleString('de-DE')});storage.set('posts',posts);field.value='';renderPosts();});
+document.getElementById('addFriend').addEventListener('click',()=>{const input=document.getElementById('friendName');const name=input.value.trim();document.getElementById('friendMsg').textContent=name?'Einladung für „'+name+'“ lokal vorgemerkt. Es wurde noch keine Nachricht versendet.':'Bitte gib zuerst einen Namen ein.';if(name)input.value='';});
+document.querySelectorAll('.toggle').forEach(t=>t.addEventListener('click',()=>{t.classList.toggle('on');t.setAttribute('aria-pressed',String(t.classList.contains('on')))}));
+document.getElementById('saveRide').addEventListener('click',()=>{const type=document.getElementById('rideType').value;const name=document.getElementById('rideName').value.trim()||'Mein Fahrzeug';storage.set('ride',{type,name});document.getElementById('rideSaved').textContent='Gespeichert: '+type+' – '+name+' (nur auf diesem Gerät).'});
+const savedRide=storage.get('ride',null);if(savedRide){document.getElementById('rideType').value=savedRide.type;document.getElementById('rideName').value=savedRide.name;document.getElementById('rideSaved').textContent='Gespeichert: '+savedRide.type+' – '+savedRide.name+' (nur auf diesem Gerät).'}
+document.getElementById('saveProfile').addEventListener('click',()=>{const name=document.getElementById('profileName').value.trim()||'VEXORA Member';storage.set('profileName',name);storage.set('profileBio',document.getElementById('profileBio').value.trim());document.getElementById('profileDisplay').textContent=name;document.querySelector('.top-actions .avatar').textContent=name.slice(0,1).toUpperCase();document.getElementById('saveProfile').textContent='Gespeichert ✓';setTimeout(()=>document.getElementById('saveProfile').textContent='Profil lokal speichern',1600)});
+document.getElementById('profileName').value=storage.get('profileName','');document.getElementById('profileBio').value=storage.get('profileBio','');if(storage.get('profileName','')){document.getElementById('profileDisplay').textContent=storage.get('profileName','');document.querySelector('.top-actions .avatar').textContent=storage.get('profileName','V').slice(0,1).toUpperCase()}
 </script>
-
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script>
-/* VEXORA RP: gemeinsame Daten und Echtzeit-Synchronisierung */
-const VX_SUPABASE_URL = 'https://ivffljolgvfeqcokpzxt.supabase.co';
-const VX_SUPABASE_KEY = 'sb_publishable_NyQHESHQGOi6h3ugS79rhA_u5cycVE1';
-const vxDb = window.supabase.createClient(VX_SUPABASE_URL, VX_SUPABASE_KEY);
-const vxSessionId = 'vx-' + (window.crypto && crypto.randomUUID ? crypto.randomUUID() : Math.random().toString(36).slice(2) + Date.now());
-let vxDispatcherOwned = false;
-let vxDbChannel = null;
-let vxPresenceChannel = null;
-let vxConnectionReady = false;
-const vxAlertedIds = new Set();
-let vxPendingDispatches = [];
-
-function vxSetConnection(ok, message) {
-  vxConnectionReady = !!ok;
-  document.querySelectorAll('.connected').forEach(el => {
-    if (el.closest('.channel-head')) el.textContent = ok ? 'Live verbunden' : 'Offline';
-  });
-  const pill = document.querySelector('header .pill');
-  if (pill) pill.textContent = ok ? 'LIVE · RP' : 'OFFLINE';
-  const state = document.getElementById('radioStatus');
-  if (state && message) state.textContent = message;
-}
-function vxIncidentFromRow(r) {
-  return {id:Number(r.id),number:r.number,type:r.type,caller:r.caller,address:r.address,department:r.department,priority:r.priority,created:new Date(r.created_at).toLocaleString('de-DE'),status:r.status,accepted_at:r.accepted_at||null,accepted_by:r.accepted_by||null};
-}
-function vxUpsertIncident(row) {
-  const item = vxIncidentFromRow(row);
-  const i = incidents.findIndex(x => Number(x.id) === item.id);
-  if (i < 0) incidents.unshift(item); else incidents[i] = {...incidents[i],...item};
-}
-function vxUnitFromRow(r) { return {name:r.name,department:r.department,status:r.status}; }
-function vxUpsertUnit(row) {
-  const item = vxUnitFromRow(row);
-  const i = units.findIndex(x => x.name === item.name);
-  if (i < 0) units.push(item); else units[i] = item;
-}
-function save(){ render(); }
-function render(){
-  const open = incidents.filter(x => x.status !== 'Abgeschlossen');
-  const free = units.filter(u => u.status.startsWith('1') || u.status.startsWith('2')).length;
-  const busy = units.filter(u => u.status.startsWith('3') || u.status.startsWith('4')).length;
-  $('#statIncidents').textContent = open.length;
-  $('#statUnits').textContent = units.length;
-  $('#statFree').textContent = free;
-  $('#statBusy').textContent = busy;
-  const rows = open.map(x => '<tr><td>'+esc(x.number||('#'+x.id))+'</td><td>'+esc(x.type)+'</td><td>'+esc(x.caller||'—')+'</td><td>'+esc(x.address)+'</td><td>'+esc(x.department)+'</td><td><span class="pill">'+esc(x.priority)+'</span></td><td>'+esc(x.created||'')+'</td><td>'+(x.accepted_at?'<span class="vx-state">Angenommen</span>':'<span class="vx-state">Wartet auf Annahme</span>')+'<br><button class="secondary" onclick="removeIncident('+x.id+')">Abschließen</button></td></tr>').join('');
-  const table = rows ? '<table><thead><tr><th>Nr.</th><th>Stichwort</th><th>Melder</th><th>Ort</th><th>Abteilung</th><th>Priorität</th><th>Erstellt</th><th>Aktion</th></tr></thead><tbody>'+rows+'</tbody></table>' : '<div class="empty">Noch keine offenen Einsätze vorhanden.</div>';
-  $('#incidentTable').innerHTML = table;
-  $('#recentIncidents').innerHTML = table;
-  $('#unitList').innerHTML = units.map((u,i) => '<div class="unit"><strong>'+esc(u.name)+'</strong><div class="muted">'+esc(u.department)+'</div><label>Status ändern</label><select aria-label="Status von '+esc(u.name)+'" onchange="changeStatus('+i+',this.value)">'+['1 – Frei (über Funk)','2 – Einsatzbereit','3 – Einsatz übernommen','4 – Am Einsatzort','5 – Sprechwunsch','6 – Nicht verfügbar'].map(s=>'<option '+(u.status===s?'selected':'')+'>'+s+'</option>').join('')+'</select></div>').join('') || '<div class="empty">Noch keine Einheiten.</div>';
-  vxRenderAlerts();
-}
-function vxRenderAlerts(){
-  const host=$('#vxAlertCenter'); if(!host)return;
-  const pending=incidents.filter(x=>x.status!=='Abgeschlossen' && !x.accepted_at && (x.priority==='SOFORT'||x.type==='PANIKALARM'));
-  const dispatches=vxPendingDispatches.filter(x=>!x.seen_at);
-  let html='';
-  pending.forEach(x=>{
-    html+='<div class="vx-alert"><strong>⚠ NOTFALL · '+esc(x.number||('Einsatz '+x.id))+'</strong><div>Melder: '+esc(x.caller||'Unbekannt')+' · '+esc(x.department||'')+'</div><small>'+esc(x.address||'Kein Ort angegeben')+' · '+esc(x.created||'')+'</small>';
-    html+=isDispatcher()?'<button class="primary" onclick="vxAcceptIncident('+x.id+')">✓ Melder angenommen</button>':'<span class="vx-state">Wartet auf Annahme durch die Leitstelle</span>';
-    html+='</div>';
-  });
-  dispatches.forEach(x=>{
-    const p=x.payload||{};
-    html+='<div class="vx-alert dispatch"><strong>📢 ALARM VON LEITSTELLE · '+esc(p.number||('AL-'+x.id))+'</strong><div>'+esc(p.message||'Neue Alarmierung')+'</div><small>Gesendet: '+esc(new Date(x.created_at).toLocaleString('de-DE'))+'</small><button class="primary" onclick="vxMarkDispatchSeen('+x.id+')">✓ Als gesehen markieren</button></div>';
-  });
-  host.innerHTML=html;
-}
-async function vxAcceptIncident(id){
-  if(!isDispatcher()){radioNotice('Nur die Leitstelle kann einen Melder annehmen.');return;}
-  const {data,error}=await vxDb.from('vx_incidents').update({accepted_at:new Date().toISOString(),accepted_by:'VEXORA RP Leitstelle'}).eq('id',id).is('accepted_at',null).select().maybeSingle();
-  if(error){radioNotice('Annahme fehlgeschlagen: '+error.message);return;}
-  if(!data){radioNotice('Dieser Melder wurde bereits angenommen.');return;}
-  vxUpsertIncident(data);render();radioNotice('Melder '+data.number+' wurde angenommen.');
-}
-async function vxMarkDispatchSeen(id){
-  const {data,error}=await vxDb.from('vx_radio_messages').update({seen_at:new Date().toISOString(),seen_by:'RP-Teilnehmer'}).eq('id',id).is('seen_at',null).select().maybeSingle();
-  if(error){radioNotice('Bestätigung fehlgeschlagen: '+error.message);return;}
-  if(data)vxPendingDispatches=vxPendingDispatches.filter(x=>Number(x.id)!==Number(id));
-  render();radioNotice('Leitstellenalarm als gesehen markiert.');
-}
-function vxAlertOnce(id,item){ if(vxAlertedIds.has(String(id))) return; vxAlertedIds.add(String(id)); playDispatchAlarm(); showDispatchAlert(item); }
-function vxShowMessage(row){
-  const p = row.payload || {};
-  if(row.kind === 'notfall' && p.item){
-    const item = p.item;
-    playDispatchAlarm();
-    showDispatchAlert(item);
-  } else if(row.kind === 'dispatch'){
-    const msg = p.message || 'Alarmierung der Leitstelle';
-    const no = p.number || 'ALARM';
-    radioNotice('ALARM VON LEITSTELLE · '+msg+' · '+no);
-    $('#lcdBottom').textContent='ALARM · '+no;
-    $('#lcdStatus').textContent=msg;
-    playDispatchAlarm();
-    const feed=$('#dispatchFeed');
-    if(feed) feed.textContent='Alarmierung: '+msg+' · '+no;
-  } else if(row.kind === 'status'){
-    radioNotice('STATUS · '+(p.unit||'Einheit')+' · '+(p.status||'geändert'));
-  }
-}
-async function vxLoad(){
-  try {
-    const [ir, ur, mr] = await Promise.all([
-      vxDb.from('vx_incidents').select('*').order('created_at',{ascending:false}).limit(200),
-      vxDb.from('vx_units').select('*').order('name'),
-      vxDb.from('vx_radio_messages').select('*').eq('kind','dispatch').is('seen_at',null).order('created_at',{ascending:false}).limit(100)
-    ]);
-    if(ir.error) throw ir.error;
-    if(ur.error) throw ur.error;
-    if(mr.error) throw mr.error;
-    incidents = (ir.data||[]).map(vxIncidentFromRow);
-    units = (ur.data||[]).map(vxUnitFromRow);
-    vxPendingDispatches = mr.data||[];
-    if(!units.length){
-      const defaults = [
-        {name:'POL-1/1',department:'Polizei',status:'2 – Einsatzbereit'},
-        {name:'FW-1/1',department:'Feuerwehr',status:'2 – Einsatzbereit'},
-        {name:'RD-1/1',department:'Rettungsdienst',status:'2 – Einsatzbereit'}
-      ];
-      const seed = await vxDb.from('vx_units').upsert(defaults,{onConflict:'name'}).select();
-      if(seed.error) throw seed.error;
-      units = (seed.data||[]).map(vxUnitFromRow);
-    }
-    render();
-    vxSetConnection(true,'Mit VEXORA-RP-Datenbank verbunden.');
-    vxSubscribe();
-    vxRefreshDispatcher();
-  } catch(err) {
-    console.error('VEXORA Datenbank:',err);
-    vxSetConnection(false,'Datenbankverbindung fehlgeschlagen: '+(err.message||'Bitte später erneut versuchen.'));
-    radioNotice('Offline – Änderungen können nicht synchronisiert werden.');
-  }
-}
-function vxSubscribe(){
-  if(vxDbChannel) vxDb.removeChannel(vxDbChannel);
-  vxDbChannel = vxDb.channel('vexora-rp-live')
-    .on('postgres_changes',{event:'*',schema:'public',table:'vx_incidents'},payload=>{
-      if(payload.eventType==='DELETE') incidents=incidents.filter(x=>Number(x.id)!==Number(payload.old.id));
-      else {
-        const exists=incidents.some(x=>Number(x.id)===Number(payload.new.id));
-        vxUpsertIncident(payload.new);
-        if(payload.eventType==='INSERT' && !exists && (payload.new.priority==='SOFORT' || payload.new.type==='PANIKALARM')) {
-          vxAlertOnce(payload.new.id,vxIncidentFromRow(payload.new));
-        }
-      }
-      render();
-    })
-    .on('postgres_changes',{event:'*',schema:'public',table:'vx_units'},payload=>{
-      if(payload.eventType==='DELETE') units=units.filter(x=>x.name!==payload.old.name);
-      else vxUpsertUnit(payload.new);
-      render();
-    })
-    .on('postgres_changes',{event:'*',schema:'public',table:'vx_radio_messages'},payload=>{ if(payload.eventType==='INSERT'){ if(payload.new.kind==='dispatch'&&!payload.new.seen_at){if(!vxPendingDispatches.some(x=>Number(x.id)===Number(payload.new.id))){vxPendingDispatches.unshift(payload.new);vxShowMessage(payload.new);}} } else if(payload.eventType==='UPDATE'){vxPendingDispatches=vxPendingDispatches.filter(x=>Number(x.id)!==Number(payload.new.id)||!payload.new.seen_at);} render(); })
-    .on('postgres_changes',{event:'*',schema:'public',table:'vx_dispatcher'},()=>vxRefreshDispatcher())
-    .subscribe(status=>{
-      if(status==='SUBSCRIBED') vxSetConnection(true,'Echtzeit-Funk ist verbunden.');
-      if(status==='CHANNEL_ERROR' || status==='TIMED_OUT') vxSetConnection(false,'Echtzeitverbindung unterbrochen.');
-    });
-  vxPresenceChannel = vxDb.channel('vexora-rp-presence',{config:{presence:{key:vxSessionId}}});
-  vxPresenceChannel.on('presence',{event:'sync'},()=>{
-    const count=Object.keys(vxPresenceChannel.presenceState()).length;
-    const peopleTab=document.querySelector('[data-radio-tab="people"] i');
-    if(peopleTab) peopleTab.textContent=String(count);
-  }).subscribe(async status=>{
-    if(status==='SUBSCRIBED') await vxPresenceChannel.track({online_at:new Date().toISOString(),role:'rp-client'});
-  });
-}
-function nextIncidentNumber(){return 'VX-'+new Date().getFullYear()+'-'+Date.now().toString().slice(-6)+'-'+Math.random().toString(36).slice(2,4).toUpperCase();}
-async function openEmergency(){
-  if(isDispatcher()){radioNotice('Die Leitstelle kann keinen eigenen Melder-Notfall auslösen.');return;}
-  const caller=localStorage.getItem('vx_dienstnummer') || (units[0]&&units[0].name) || 'RP-TEILNEHMER';
-  const unit=units.find(u=>u.name===caller)||units[0]||{};
-  const number=nextIncidentNumber();
-  const item={number,type:'PANIKALARM',caller,department:unit.department||'Unbekannt',priority:'SOFORT',address:'Standort nicht übermittelt',status:'Offen'};
-  const {data,error}=await vxDb.from('vx_incidents').insert(item).select().single();
-  if(error){console.error('VEXORA Notfall-Insert:',error);radioNotice('Notfall konnte nicht gesendet werden: '+(error.message||'Datenbankfehler'));return;}
-  const mapped=vxIncidentFromRow(data);
-  vxUpsertIncident(data);
-  render();
-  vxAlertOnce(data.id,mapped);
-  radioNotice('NOTFALL GESENDET · '+number+' · '+caller);
-}
-async function changeStatus(i,value){
-  const unit=units[i]; if(!unit)return;
-  const {error}=await vxDb.from('vx_units').update({status:value,updated_at:new Date().toISOString()}).eq('name',unit.name);
-  if(error){radioNotice('Status konnte nicht gespeichert werden: '+error.message);return;}
-  unit.status=value; playStatusBeep(String(value).charAt(0)); render();
-  await vxDb.from('vx_radio_messages').insert({kind:'status',payload:{unit:unit.name,status:value}});
-  radioNotice('STATUS GESENDET · '+unit.name+' → '+value);
-}
-async function removeIncident(id){
-  const {error}=await vxDb.from('vx_incidents').update({status:'Abgeschlossen'}).eq('id',id);
-  if(error){radioNotice('Einsatz konnte nicht abgeschlossen werden: '+error.message);return;}
-  const item=incidents.find(x=>Number(x.id)===Number(id)); if(item)item.status='Abgeschlossen';
-  render();
-}
-async function vxRefreshDispatcher(){
-  const {data,error}=await vxDb.from('vx_dispatcher').select('*').eq('id','main').maybeSingle();
-  if(error){console.error(error);return;}
-  const busy=data && data.expires_at && new Date(data.expires_at).getTime()>Date.now();
-  vxDispatcherOwned=!!(busy && data.session_id===vxSessionId);
-  const state=$('#dispatcherState');
-  if(state) state.textContent=busy?(vxDispatcherOwned?'Du hast die Leitstelle übernommen.':'Leitstelle ist bereits besetzt.'):'Leitstellenplatz ist frei.';
-  const claim=$('#dispatcherClaim'); if(claim) claim.disabled=!!(busy&&!vxDispatcherOwned);
-  const release=$('#dispatcherRelease'); if(release) release.disabled=!vxDispatcherOwned;
-  vxRenderAlerts();
-}
-function isDispatcher(){return vxDispatcherOwned;}
-async function claimDispatcher(){
-  const {data,error}=await vxDb.rpc('vx_claim_dispatcher',{p_session_id:vxSessionId,p_display_name:'VEXORA RP Leitstelle'});
-  if(error){radioNotice('Leitstellenplatz konnte nicht übernommen werden: '+error.message);return;}
-  vxDispatcherOwned=!!data;
-  await vxRefreshDispatcher();
-  radioNotice(vxDispatcherOwned?'Leitstellenplatz übernommen.':'Eine andere Person hat die Leitstelle bereits.');
-}
-async function releaseDispatcher(){
-  const {data,error}=await vxDb.rpc('vx_release_dispatcher',{p_session_id:vxSessionId});
-  if(error){radioNotice('Freigabe fehlgeschlagen: '+error.message);return;}
-  vxDispatcherOwned=false;
-  await vxRefreshDispatcher();
-  radioNotice(data?'Leitstellenplatz freigegeben.':'Du hast den Leitstellenplatz nicht.');
-}
-async function sendDispatch(){
-  if(!isDispatcher()){radioNotice('Nur die besetzte Leitstelle darf Melder alarmieren.');return;}
-  const message=prompt('Alarmtext für alle VEXORA-RP-Melder:','Einsatz für alle Einheiten');
-  if(!message||!message.trim())return;
-  const number='AL-'+Date.now().toString().slice(-6);
-  const {data,error}=await vxDb.from('vx_radio_messages').insert({kind:'dispatch',payload:{message:message.trim(),number}}).select().single();
-  if(error){radioNotice('Alarmierung fehlgeschlagen: '+error.message);return;}
-  if(data){if(!vxPendingDispatches.some(x=>Number(x.id)===Number(data.id)))vxPendingDispatches.unshift(data);render();}
-  radioNotice('Alarmierung an alle verbundenen RP-Geräte gesendet · '+number);
-}
-$('#incidentForm').onsubmit=async e=>{
-  e.preventDefault();
-  const d=Object.fromEntries(new FormData(e.target));
-  const item={...d,number:nextIncidentNumber(),status:'Offen'};
-  const {data,error}=await vxDb.from('vx_incidents').insert(item).select().single();
-  if(error){radioNotice('Einsatz konnte nicht gespeichert werden: '+error.message);return;}
-  if(item.caller)localStorage.setItem('vx_caller_name',item.caller);
-  vxUpsertIncident(data); e.target.reset(); closeModal('incidentModal'); render();
-  if(item.type.toLowerCase().includes('notfall')){
-    await vxDb.from('vx_radio_messages').insert({kind:'notfall',payload:{item:vxIncidentFromRow(data)}});
-  }
-};
-$('#unitForm').onsubmit=async e=>{
-  e.preventDefault();
-  const d=Object.fromEntries(new FormData(e.target));
-  const {data,error}=await vxDb.from('vx_units').upsert(d,{onConflict:'name'}).select().single();
-  if(error){radioNotice('Einheit konnte nicht gespeichert werden: '+error.message);return;}
-  vxUpsertUnit(data); e.target.reset(); closeModal('unitModal'); render();
-};
-async function selectRadioStatus(code){
-  if(!isDispatcher()){radioNotice('Nur die besetzte Leitstelle kann den Leitstellenstatus ändern.');return;}
-  const names={'1':'Frei (über Funk)','2':'Einsatzbereit über Funk','3':'Einsatz übernommen','4':'Am Einsatzort','5':'Sprechwunsch','6':'Nicht verfügbar'};
-  if(!names[code])return;
-  if(units[0]) await changeStatus(0,code+' – '+names[code]);
-  currentRadioStatus=code;
-  $('#lcdCode').textContent='ST '+code;
-  $('#lcdStatus').textContent=names[code];
-  $('#lcdBottom').textContent=code==='5'?'SPRECHWUNSCH AKTIV':'KANAL FREI';
-  document.querySelectorAll('.status-key').forEach(b=>b.classList.toggle('active',b.dataset.code===code));
-}
-const vxOriginalTabs=document.querySelectorAll('[data-radio-tab]');
-vxOriginalTabs.forEach(b=>{
-  if(b.dataset.radioTab==='people') b.addEventListener('click',()=>{
-    const panel=$('#radioTabPanel');
-    const count=vxPresenceChannel?Object.keys(vxPresenceChannel.presenceState()).length:1;
-    panel.innerHTML='<div class="operator-card"><div class="operator-title">IM FUNK</div><div class="operator-name">'+count+' verbundene RP-Geräte</div><div class="operator-note">Die Anzeige zählt geöffnete und verbundene Geräte, nicht bestätigte Personen.</div></div>';
-  });
-});
-setInterval(async()=>{
-  if(vxDispatcherOwned){
-    const {data,error}=await vxDb.rpc('vx_renew_dispatcher',{p_session_id:vxSessionId});
-    if(error||!data){vxDispatcherOwned=false;radioNotice('Leitstellenplatz ist abgelaufen oder wurde übernommen.');}
-  }
-  vxRefreshDispatcher();
-},10000);
-window.addEventListener('beforeunload',()=>{
-  if(vxDispatcherOwned) vxDb.rpc('vx_release_dispatcher',{p_session_id:vxSessionId});
-  if(vxPresenceChannel) vxDb.removeChannel(vxPresenceChannel);
-});
-const vxPttHint=$('#radioStatus');
-if(vxPttHint) vxPttHint.textContent='Sprechtaste: derzeit nur Bedien-Simulation, keine Sprachübertragung.';
-vxLoad();
-</script>
-</body></html>
+</body>
+</html>
